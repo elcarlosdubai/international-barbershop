@@ -26,7 +26,8 @@ export const SHOP_INFO = {
   instagramUrl: "https://instagram.com/alex13_barbershop",
   phoneDisplay: "413-612-7415",
   phoneHref: "tel:+14136127415",
-  location: "Springfield, Massachusetts",
+  location: "322 St. James Ave., Springfield, MA",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=322+St+James+Ave+Springfield+MA",
   tagline: {
     es: "Más que un corte, es un estilo de vida",
     en: "More than a haircut, it's a lifestyle",

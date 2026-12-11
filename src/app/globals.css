@@ -3,9 +3,10 @@
 @theme inline {
   --color-obsidian: #070707;
   --color-charcoal: #111111;
-  --color-gold: #d4af37;
-  --color-gold-dark: #b48e22;
+  --color-brand-red: #dc2626;
+  --color-brand-blue: #2563eb;
   --font-display: var(--font-oswald), Impact, system-ui, sans-serif;
+  --font-script: var(--font-script), cursive;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
@@ -27,9 +28,18 @@ body {
   font-family: var(--font-display);
 }
 
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Clean modern subtle barber-pole accent bar */
+.barber-stripe {
+  background: linear-gradient(90deg, #dc2626 0%, #dc2626 42%, #ffffff 42%, #ffffff 58%, #2563eb 58%, #2563eb 100%);
+}
+
 ::selection {
-  background-color: #d4af37;
-  color: #070707;
+  background-color: #dc2626;
+  color: #ffffff;
 }
 
 .no-scrollbar::-webkit-scrollbar {

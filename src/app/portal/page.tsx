@@ -61,15 +61,15 @@ export default function BarberPortalPage() {
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-[#ECECEF]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 h-16">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A0A0A] text-[#DFB655] font-display font-bold text-sm">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A0A0A] text-[#EF233C] font-display font-bold text-sm">
               IB
             </span>
             <div className="leading-none">
               <h1 className="font-display text-sm sm:text-base font-bold text-[#0A0A0A]">
                 Portal · Dueño &amp; Barberos
               </h1>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#C89D3C] mt-0.5">
-                Live Appointments
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-[#2563EB] mt-0.5">
+                322 St. James Ave · Live Appointments
               </p>
             </div>
           </div>
@@ -111,8 +111,8 @@ export default function BarberPortalPage() {
             <p className="text-xs font-semibold text-[#6E6E73]">Total Reservas</p>
             <p className="mt-1.5 font-display text-3xl font-bold tabular-nums">{stats.total}</p>
           </div>
-          <div className="rounded-2xl bg-[#0A0A0A] text-white p-5">
-            <p className="text-xs font-semibold text-[#DFB655]">Ingreso Proyectado</p>
+          <div className="rounded-2xl bg-[#0A0A0A] text-white p-5 border-t-2 border-[#DC2626]">
+            <p className="text-xs font-semibold text-[#3B82F6]">Ingreso Proyectado</p>
             <p className="mt-1.5 font-display text-3xl font-bold tabular-nums">
               ${stats.projectedRevenue}
             </p>

@@ -246,13 +246,14 @@ export default function BookingDrawer({
   const panelContent = (
     <div className="flex h-full flex-col bg-white text-[#070707]">
       {/* Top Black Urban Bar */}
+      <div className="h-[3px] w-full barber-stripe shrink-0" />
       <div className="bg-[#070707] text-white px-5 sm:px-6 py-4 flex items-center justify-between border-b border-white/10 shrink-0">
         <div className="flex items-center gap-3">
           {step > 1 && !confirmedBooking && (
             <button
               type="button"
               onClick={() => setStep((step - 1) as Step)}
-              className="flex h-8 w-8 items-center justify-center border border-white/20 text-white hover:border-[#D4AF37] hover:text-[#D4AF37] transition cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center border border-white/20 text-white hover:border-[#DC2626] hover:text-[#EF233C] transition cursor-pointer"
               aria-label="Back"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -262,8 +263,8 @@ export default function BookingDrawer({
             <p className="font-display text-lg font-bold tracking-wider uppercase leading-none">
               {lang === "es" ? "RESERVAR CITA" : "BOOK APPOINTMENT"}
             </p>
-            <p className="text-[11px] text-[#D4AF37] uppercase tracking-[0.2em] mt-1">
-              International Barbershop
+            <p className="text-[11px] text-[#3B82F6] uppercase tracking-[0.2em] mt-1 font-bold">
+              International Barber Shop
             </p>
           </div>
         </div>
@@ -272,7 +273,7 @@ export default function BookingDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center border border-white/20 text-white hover:bg-[#D4AF37] hover:text-[#070707] hover:border-[#D4AF37] transition cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center border border-white/20 text-white hover:bg-[#DC2626] hover:text-white hover:border-[#DC2626] transition cursor-pointer"
             aria-label="Close booking panel"
           >
             <X className="h-4 w-4" />
@@ -301,9 +302,9 @@ export default function BookingDrawer({
                 }}
                 className={`py-3 text-center text-[11px] font-bold uppercase tracking-wider border-b-2 transition cursor-pointer disabled:cursor-default ${
                   active
-                    ? "border-[#D4AF37] text-[#070707] bg-white"
+                    ? "border-[#DC2626] text-[#070707] bg-white"
                     : done
-                    ? "border-[#070707] text-[#070707]"
+                    ? "border-[#2563EB] text-[#070707]"
                     : "border-transparent text-zinc-400"
                 }`}
               >
@@ -319,10 +320,12 @@ export default function BookingDrawer({
         {confirmedBooking ? (
           /* Sharp Black & Gold Booking Pass */
           <div className="space-y-6">
-            <div className="bg-[#070707] text-white p-6 border-t-4 border-[#D4AF37]">
-              <div className="flex items-center justify-between text-xs uppercase tracking-widest text-[#D4AF37] font-bold">
+            <div className="bg-[#070707] text-white overflow-hidden">
+              <div className="h-1 w-full barber-stripe" />
+              <div className="p-6">
+              <div className="flex items-center justify-between text-xs uppercase tracking-widest text-[#EF233C] font-bold">
                 <span>{lang === "es" ? "CITA CONFIRMADA" : "BOOKING CONFIRMED"}</span>
-                <Check className="h-4 w-4" />
+                <Check className="h-4 w-4 text-[#3B82F6]" />
               </div>
 
               <p className="mt-3 font-display text-4xl font-bold tracking-wider">
@@ -341,7 +344,7 @@ export default function BookingDrawer({
                   <p className="text-[10px] uppercase tracking-widest text-zinc-400">
                     {lang === "es" ? "Hora" : "Time"}
                   </p>
-                  <p className="font-bold text-[#D4AF37] mt-0.5">
+                  <p className="font-bold text-[#3B82F6] mt-0.5">
                     {formatTime12h(confirmedBooking.time)}
                   </p>
                 </div>
@@ -353,7 +356,7 @@ export default function BookingDrawer({
                 </div>
                 <div>
                   <p className="text-[10px] uppercase tracking-widest text-zinc-400">Total</p>
-                  <p className="font-display text-xl font-bold mt-0.5">
+                  <p className="font-display text-xl font-bold text-[#EF233C] mt-0.5">
                     ${confirmedBooking.price}
                   </p>
                 </div>
@@ -363,11 +366,12 @@ export default function BookingDrawer({
                 <span>{confirmedBooking.serviceName}</span>
                 <span>{confirmedBooking.durationMin} min</span>
               </div>
+              </div>
             </div>
 
             <div className="flex items-center justify-between text-xs text-zinc-600 px-1">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#D4AF37]" />
+                <MapPin className="h-3.5 w-3.5 text-[#DC2626]" />
                 {SHOP_INFO.location}
               </span>
               <a href={SHOP_INFO.phoneHref} className="inline-flex items-center gap-1 font-bold text-[#070707]">
@@ -384,7 +388,7 @@ export default function BookingDrawer({
                   setSelectedTime("");
                   setStep(1);
                 }}
-                className="bg-[#070707] py-3.5 text-xs font-bold uppercase tracking-widest text-white hover:bg-[#D4AF37] hover:text-[#070707] transition cursor-pointer"
+                className="bg-[#DC2626] py-3.5 text-xs font-bold uppercase tracking-widest text-white hover:bg-[#070707] transition cursor-pointer"
               >
                 {lang === "es" ? "Otra cita" : "Book again"}
               </button>
@@ -417,7 +421,7 @@ export default function BookingDrawer({
                       }}
                       className={`w-full text-left p-4 border flex items-center justify-between gap-4 transition cursor-pointer ${
                         active
-                          ? "border-[#070707] bg-zinc-50 border-l-4 border-l-[#D4AF37]"
+                          ? "border-[#070707] bg-zinc-50 border-l-4 border-l-[#DC2626]"
                           : "border-zinc-200 hover:border-[#070707]"
                       }`}
                     >
@@ -474,8 +478,8 @@ export default function BookingDrawer({
                           <div
                             className={`h-14 w-14 flex items-center justify-center font-display text-lg font-bold shrink-0 ${
                               active
-                                ? "bg-[#D4AF37] text-[#070707]"
-                                : "bg-[#070707] text-[#D4AF37]"
+                                ? "bg-[#DC2626] text-white"
+                                : "bg-[#070707] text-white"
                             }`}
                           >
                             ANY
@@ -491,7 +495,7 @@ export default function BookingDrawer({
                           </p>
                           <p
                             className={`text-xs font-semibold ${
-                              active ? "text-[#D4AF37]" : "text-zinc-500"
+                              active ? "text-[#3B82F6]" : "text-zinc-500"
                             }`}
                           >
                             {barber.role[lang]}
@@ -540,7 +544,7 @@ export default function BookingDrawer({
                       >
                         <span
                           className={`block text-[10px] font-bold uppercase ${
-                            active ? "text-[#D4AF37]" : "text-zinc-500"
+                            active ? "text-[#EF233C]" : "text-zinc-500"
                           }`}
                         >
                           {d.weekday}
@@ -607,7 +611,7 @@ export default function BookingDrawer({
                               onClick={() => setTimePeriod(p.key)}
                               className={`py-3 px-2 flex flex-col items-center justify-center gap-1 text-xs font-bold uppercase tracking-wider transition cursor-pointer ${
                                 isActive
-                                  ? "bg-[#070707] text-[#D4AF37]"
+                                  ? "bg-[#070707] text-white border-b-2 border-[#DC2626]"
                                   : "bg-white text-zinc-500 hover:text-[#070707]"
                               }`}
                             >
@@ -641,7 +645,7 @@ export default function BookingDrawer({
                                 taken
                                   ? "bg-zinc-100 border-zinc-100 text-zinc-300 line-through cursor-not-allowed"
                                   : active
-                                  ? "bg-[#070707] border-[#070707] text-[#D4AF37] cursor-pointer"
+                                  ? "bg-[#DC2626] border-[#DC2626] text-white cursor-pointer"
                                   : "bg-white border-zinc-200 text-[#070707] hover:border-[#070707] cursor-pointer"
                               }`}
                             >
@@ -663,9 +667,9 @@ export default function BookingDrawer({
                   {lang === "es" ? "Tus datos" : "Your details"}
                 </h2>
 
-                <div className="bg-[#070707] text-white p-4 border-l-4 border-[#D4AF37] flex items-center justify-between gap-4">
+                <div className="bg-[#070707] text-white p-4 border-l-4 border-[#DC2626] flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-xs font-bold text-[#D4AF37]">
+                    <p className="text-xs font-bold text-[#3B82F6]">
                       {selectedDate} · {selectedTime ? formatTime12h(selectedTime) : ""}
                     </p>
                     <p className="font-bold text-sm mt-0.5">{selectedService.name[lang]}</p>
@@ -678,7 +682,7 @@ export default function BookingDrawer({
                       · {selectedService.durationMin} min
                     </p>
                   </div>
-                  <span className="font-display text-2xl font-bold text-[#D4AF37]">
+                  <span className="font-display text-2xl font-bold text-[#EF233C]">
                     ${selectedService.price}
                   </span>
                 </div>
@@ -763,7 +767,7 @@ export default function BookingDrawer({
               type="button"
               disabled={step === 3 && !selectedTime}
               onClick={() => setStep((step + 1) as Step)}
-              className="inline-flex items-center gap-2 bg-[#070707] px-6 py-3 text-xs font-bold uppercase tracking-widest text-white hover:bg-[#D4AF37] hover:text-[#070707] transition disabled:opacity-30 cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 bg-[#070707] px-6 py-3 text-xs font-bold uppercase tracking-widest text-white hover:bg-[#DC2626] transition disabled:opacity-30 cursor-pointer shrink-0"
             >
               {lang === "es" ? "Seguir" : "Next"}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -773,7 +777,7 @@ export default function BookingDrawer({
               type="submit"
               form="drawer-booking-form"
               disabled={submitting}
-              className="inline-flex items-center gap-2 bg-[#D4AF37] px-6 py-3 text-xs font-bold uppercase tracking-widest text-[#070707] hover:bg-[#070707] hover:text-[#D4AF37] transition disabled:opacity-50 cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 bg-[#DC2626] px-6 py-3 text-xs font-bold uppercase tracking-widest text-white hover:bg-[#070707] transition disabled:opacity-50 cursor-pointer shrink-0"
             >
               <Check className="h-4 w-4" />
               {submitting
