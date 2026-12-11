@@ -58,7 +58,8 @@ export default function BarberPortalPage() {
 
   return (
     <div className="min-h-screen bg-[#F5F5F7] text-[#0A0A0A]">
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-[#ECECEF]">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-[#ECECEF]">
+        <div className="h-[3px] w-full barber-stripe" />
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 h-16">
           <div className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0A0A0A] text-[#EF233C] font-display font-bold text-sm">
@@ -85,7 +86,7 @@ export default function BarberPortalPage() {
             </button>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#C89D3C] hover:text-[#0A0A0A] transition"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#DC2626] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0A0A0A] transition"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Website
@@ -97,8 +98,8 @@ export default function BarberPortalPage() {
       <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8">
         {/* Metrics Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-7">
-          <div className="rounded-2xl bg-white p-5 border border-[#ECECEF]">
-            <p className="text-xs font-semibold text-[#6E6E73]">Citas Activas</p>
+          <div className="rounded-2xl bg-white p-5 border border-[#ECECEF] border-t-2 border-t-[#2563EB]">
+            <p className="text-xs font-semibold text-[#2563EB]">Citas Activas</p>
             <p className="mt-1.5 font-display text-3xl font-bold tabular-nums">{stats.confirmed}</p>
           </div>
           <div className="rounded-2xl bg-white p-5 border border-[#ECECEF]">
@@ -127,7 +128,7 @@ export default function BarberPortalPage() {
               onClick={() => setSelectedBarber("all")}
               className={`rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
                 selectedBarber === "all"
-                  ? "bg-[#0A0A0A] text-white"
+                  ? "bg-[#2563EB] text-white"
                   : "bg-white text-[#6E6E73] border border-[#E5E5EA]"
               }`}
             >
@@ -140,7 +141,7 @@ export default function BarberPortalPage() {
                 onClick={() => setSelectedBarber(barber.id)}
                 className={`rounded-full px-4 py-2 text-xs font-semibold transition cursor-pointer ${
                   selectedBarber === barber.id
-                    ? "bg-[#0A0A0A] text-white"
+                    ? "bg-[#2563EB] text-white"
                     : "bg-white text-[#6E6E73] border border-[#E5E5EA] hover:text-[#0A0A0A]"
                 }`}
               >
@@ -175,7 +176,7 @@ export default function BarberPortalPage() {
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="rounded-md bg-[#F5F5F7] px-2 py-0.5 text-xs font-bold text-[#0A0A0A]">
+                    <span className="rounded-md bg-blue-50 border border-blue-200 px-2 py-0.5 text-xs font-bold text-[#2563EB]">
                       {apt.code}
                     </span>
                     <span className="font-display text-lg font-bold text-[#0A0A0A]">

@@ -64,16 +64,16 @@ export default function BarbershopLanding() {
           </a>
 
           <nav className="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-[0.16em] text-zinc-300">
-            <a href="#servicios" className="hover:text-white transition">
+            <a href="#servicios" className="hover:text-[#EF233C] transition">
               {lang === "es" ? "Servicios" : "Services"}
             </a>
-            <a href="#barberos" className="hover:text-white transition">
+            <a href="#barberos" className="hover:text-[#3B82F6] transition">
               {lang === "es" ? "Barberos" : "Barbers"}
             </a>
-            <a href="#ubicacion" className="hover:text-white transition">
+            <a href="#ubicacion" className="hover:text-[#EF233C] transition">
               {lang === "es" ? "Horarios" : "Hours"}
             </a>
-            <Link href="/portal" className="text-zinc-400 hover:text-[#3B82F6] transition">
+            <Link href="/portal" className="text-[#3B82F6] hover:text-white transition">
               Portal
             </Link>
           </nav>
@@ -215,7 +215,7 @@ export default function BarbershopLanding() {
 
               <a
                 href="#servicios"
-                className="inline-flex items-center gap-2 border border-white/40 bg-black/40 backdrop-blur-xs px-7 py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white hover:border-[#3B82F6] hover:bg-[#2563EB] transition"
+                className="inline-flex items-center gap-2 border-2 border-[#3B82F6] bg-[#2563EB]/20 backdrop-blur-xs px-7 py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white hover:bg-[#2563EB] transition"
               >
                 {lang === "es" ? "Ver Servicios" : "Services"}
               </a>
@@ -289,15 +289,15 @@ export default function BarbershopLanding() {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-zinc-200 group-hover:border-white/15 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-400">
-                    <Clock className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-zinc-500 group-hover:text-zinc-400">
+                    <Clock className="h-3.5 w-3.5 text-[#2563EB] group-hover:text-[#3B82F6]" />
                     {service.durationMin} min
                   </span>
 
                   <button
                     type="button"
                     onClick={() => openBooking({ serviceId: service.id })}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#070707] group-hover:text-[#3B82F6] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#2563EB] group-hover:text-[#EF233C] cursor-pointer"
                   >
                     {lang === "es" ? "Reservar" : "Book"}
                     <ArrowUpRight className="h-4 w-4" />
@@ -311,7 +311,7 @@ export default function BarbershopLanding() {
 
       {/* FULL-BLEED 2-PANEL URBAN LOOKBOOK */}
       <section className="grid grid-cols-1 md:grid-cols-2 bg-[#070707]">
-        <div className="relative h-[420px] sm:h-[520px] overflow-hidden group">
+        <div className="relative h-[420px] sm:h-[520px] overflow-hidden group border-b-4 border-[#DC2626]">
           <img
             src="/images/craft-fade.jpg"
             alt="Precision skin fade haircut"
@@ -328,7 +328,7 @@ export default function BarbershopLanding() {
           </div>
         </div>
 
-        <div className="relative h-[420px] sm:h-[520px] overflow-hidden group border-t md:border-t-0 md:border-l border-white/10">
+        <div className="relative h-[420px] sm:h-[520px] overflow-hidden group border-t md:border-t-0 md:border-l border-white/10 border-b-4 border-b-[#2563EB]">
           <img
             src="/images/beard-ritual.jpg"
             alt="Hot towel and straight razor shave"
@@ -362,7 +362,7 @@ export default function BarbershopLanding() {
             <button
               type="button"
               onClick={() => openBooking()}
-              className="inline-flex items-center gap-2 bg-[#070707] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white hover:bg-[#DC2626] transition self-start sm:self-auto cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#2563EB] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white hover:bg-[#DC2626] transition self-start sm:self-auto cursor-pointer"
             >
               {lang === "es" ? "Primer Disponible" : "First Available"}
               <ArrowRight className="h-4 w-4" />
@@ -455,8 +455,9 @@ export default function BarbershopLanding() {
       </section>
 
       {/* SLEEK BLACK FOOTER */}
-      <footer id="ubicacion" className="bg-[#070707] text-white border-t border-white/10 pt-16 pb-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <footer id="ubicacion" className="bg-[#070707] text-white">
+        <div className="h-[3px] w-full barber-stripe" />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
             <div>
               <p className="font-script text-3xl text-[#EF233C] leading-none">International</p>
